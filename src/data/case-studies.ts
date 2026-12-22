@@ -13,6 +13,33 @@ export interface CaseStudy {
 }
 
 export const caseStudies: Record<string, CaseStudy> = {
+  medianera: {
+    problem:
+      "Most shared whiteboards feel like office software: a grid of dots, a row of initials in circles and a sign-up form before you can draw a line. I wanted one that felt like a place, where you send a link and people are painting together a few seconds later, and where two people working on the same thing never erase each other.",
+    decisions: [
+      {
+        title: "People are windows",
+        text: "In Buenos Aires, a medianera is the blank side wall two buildings share. It ends up covered in murals, with small windows cut wherever someone needed light. Here the wall is the canvas and each person is one of those windows. It lights up at night, the shutter comes down when they step away, and clicking it takes you to where they are.",
+      },
+      {
+        title: "Both edits count",
+        text: "If two people write in the same note at once, both texts stay. The same goes for working without a connection: you can keep painting and writing, and when it returns your changes join everyone else's instead of replacing them.",
+      },
+      {
+        title: "You see the stroke while it's being painted",
+        text: "Lines, brushes and notes on the move travel as they happen, and only the finished result is saved. It feels like standing next to someone at the wall, and it keeps each wall light.",
+      },
+      {
+        title: "Undo is personal",
+        text: "On a shared wall, undoing the last change could wipe out what someone else just did. Here it only takes back your own work, whatever the others are doing.",
+      },
+    ],
+    learned: [
+      "One strong idea does more than many small ones. Once people became windows, the shutters, the night lights and the way to find someone followed from it.",
+      "Working together is mostly about small signals: who is here, where their brush is and which note they're writing in. Without them, a shared wall feels like things moving on their own.",
+    ],
+    next: ["Saving the finished wall as an image", "Stencils and shapes for people who don't draw", "Walls that are open to look at but not to paint"],
+  },
   "mako-works": {
     problem:
       "Most store demos look the same: a grid of cards and a cart icon. I wanted a shop for consoles, games and PC parts that looked like nothing else, and that still worked like a real one underneath: a catalog you can filter, stock that runs out, orders that get saved, and a way to build a PC without picking parts that don't fit together.",

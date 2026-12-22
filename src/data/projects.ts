@@ -19,6 +19,16 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: "Medianera",
+    slug: "medianera",
+    description:
+      "A wall you paint with other people, live: share a link and everyone can draw and leave notes at once. Each person is a window in the wall, and nothing is lost if the connection drops.",
+    image: "medianera.webp",
+    stack: ["React", "TypeScript", "Yjs", "Durable Objects", "Cloudflare"],
+    demo: "https://medianera.fsucatti-portfolio.workers.dev",
+    code: "https://github.com/Fsucatti/medianera",
+  },
+  {
     title: "Mako Works",
     slug: "mako-works",
     description:
