@@ -72,6 +72,20 @@ test("sitemap lists every page and robots points to it", async ({ request }) => 
   expect(await (await request.get("/robots.txt")).text()).toContain("sitemap.xml");
 });
 
+test("every page in the sitemap is served there and names itself with that address", async ({ request }) => {
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const addresses = [...sitemap.matchAll(/<loc>([^<]+)/g)].map((match) => match[1]);
+  for (const address of addresses) {
+    const response = await request.get(new URL(address).pathname, { maxRedirects: 0 });
+    expect(response.status(), address).toBe(200);
+    const html = await response.text();
+    // Without SITE_URL the build leaves these out on purpose.
+    const named = [...html.matchAll(/(?:rel="canonical" href|property="og:url" content)="([^"]+)"/g)].map((match) => match[1]);
+    test.skip(!named.length, "Build with SITE_URL to check these addresses");
+    expect(named, address).toEqual([address, address]);
+  }
+});
+
 test("both CVs are served as PDF files", async ({ request }) => {
   for (const path of ["/cv/Francisco_Sucatti_CV_EN.pdf", "/cv/Francisco_Sucatti_CV_ES.pdf"]) {
     const response = await request.get(path);

@@ -1,4 +1,5 @@
 ---
+import { pagePath } from "../lib/path";
 import { ClientRouter } from "astro:transitions";
 import Sidebar from "../components/Sidebar.astro";
 import { site } from "../data/site";
@@ -13,7 +14,7 @@ interface Props {
 
 const { title, description = site.description, aura = "home" } = Astro.props;
 const fullTitle = title === site.name ? `${site.name} | Full-Stack Developer` : `${title} | ${site.name}`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site ? new URL(pagePath(Astro.url), Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL("/projects/portfolio.webp", Astro.site).href : undefined;
 const analytics = Astro.site && site.analyticsToken ? { host: Astro.site.hostname, token: site.analyticsToken } : undefined;
 ---
